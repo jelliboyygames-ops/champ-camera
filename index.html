@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CHAMP">
+<meta name="theme-color" content="#0E0E10">
+<title>CHAMP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen pad">
+  <header class="row between">
+    <div class="logo">CHAMP</div>
+    <div class="muted small" id="today"></div>
+  </header>
+  <div class="stack-8">
+    <h1>New spot</h1>
+    <p class="muted">Name where you are. Every spot runs the list, one shot at a time.</p>
+  </div>
+  <label class="field">
+    <span class="label">Where are you?</span>
+    <input id="spotName" type="text" placeholder="Hotel balcony, sunset" autocomplete="off">
+  </label>
+  <div class="stack-12">
+    <button class="deck me" data-start="me">
+      <span class="row between"><b>Photos of me</b><span class="small strong">12 shots</span></span>
+      <span>Dating, luxury and content poses. Luxury stays faceless and location-free.</span>
+    </button>
+    <button class="deck scene" data-start="scene">
+      <span class="row between"><b>Shot list</b><span class="small strong">12 shots</span></span>
+      <span>CHAMP first, then light, texture, making, writing, luxury, space, cute.</span>
+    </button>
+    <button class="ghost" data-start="both">Run both back to back</button>
+  </div>
+  <div class="stack-10">
+    <div class="label">Spots</div>
+    <div id="spotList" class="stack-10"></div>
+  </div>
+</section>
+
+<!-- SHOOT -->
+<section id="shoot" class="screen" hidden>
+  <div class="shoot-top">
+    <div class="row between">
+      <button id="exitShoot" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="shootSpot"></span></button>
+      <span class="muted small" id="counter"></span>
+    </div>
+    <div class="seg">
+      <button data-mode="me">Photos of me</button>
+      <button data-mode="scene">Shot list</button>
+    </div>
+    <div id="dots" class="dots"></div>
+  </div>
+
+  <div id="viewfinder">
+    <video id="vid" playsinline muted autoplay></video>
+    <div class="thirds"><i></i><i></i><i></i><i></i></div>
+    <div class="chips">
+      <span id="fmt" class="chip"></span>
+      <span id="anon" class="chip gold" hidden>Faceless · GPS off</span>
+    </div>
+    <div class="tools">
+      <button id="flip" class="tool" aria-label="Flip camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></button>
+      <button id="timer" class="tool" aria-label="Self timer">0s</button>
+    </div>
+    <div id="camMsg" class="cam-msg" hidden></div>
+    <div id="countdown" class="countdown" hidden></div>
+    <div id="recDot" class="rec" hidden></div>
+    <div id="flash" class="flash"></div>
+    <div class="hint">Hold 10, leave space</div>
+  </div>
+
+  <div id="card" class="card">
+    <div class="row gap-10"><span id="badge" class="badge"></span><span id="shotName" class="shot-name"></span></div>
+    <p id="shotDir" class="dir"></p>
+    <div id="tags" class="row gap-6"></div>
+  </div>
+
+  <div id="controls" class="controls">
+    <button id="back" class="small-btn">Back</button>
+    <div class="shutter-wrap">
+      <button id="shutter" class="shutter" aria-label="Capture"><span></span></button>
+      <div class="kind">
+        <button data-kind="photo">Photo</button>
+        <button data-kind="video">Video</button>
+        <button id="native">Native</button>
+      </div>
+    </div>
+    <button id="skip" class="small-btn">Skip</button>
+  </div>
+
+  <div id="donePanel" class="done" hidden>
+    <div class="shot-name">List done</div>
+    <p class="dir" id="doneSummary"></p>
+    <div class="grid-2">
+      <button class="ghost" id="redoSkipped">Redo skipped</button>
+      <button class="solid" id="toRecap">See recap</button>
+    </div>
+    <button class="ghost" id="switchList"></button>
+  </div>
+</section>
+
+<!-- RECAP -->
+<section id="recap" class="screen pad" hidden>
+  <button id="recapHome" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>All spots</span></button>
+  <div class="stack-6">
+    <h1 id="recapName"></h1>
+    <p class="muted" id="recapStats"></p>
+  </div>
+  <div id="thumbs" class="thumbs"></div>
+  <button class="ghost" id="keepShooting">Keep shooting this spot</button>
+  <div class="stack-8">
+    <div class="label">Save to Photos</div>
+    <div id="albums" class="stack-8"></div>
+    <p class="muted small">Saving opens the share sheet. Tap "Save N items". Then hide the luxury ones in Photos.</p>
+  </div>
+  <label class="field">
+    <span class="label">How did it feel?</span>
+    <textarea id="feelNote" rows="3" placeholder="Loud, warm, smelled like oranges..."></textarea>
+  </label>
+  <button class="ghost danger" id="clearSpot">Remove this spot's files from the app</button>
+  <button class="solid" id="nextSpot">Next spot</button>
+</section>
+
+<input type="file" id="nativePhoto" accept="image/*" capture="environment" hidden>
+<input type="file" id="nativeVideo" accept="video/*" capture="environment" hidden>
+
+<script src="shots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
